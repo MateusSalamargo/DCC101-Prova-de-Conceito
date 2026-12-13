@@ -1,0 +1,12 @@
+hour,anomaly_id,origin,type
+2026-11-25T20:00:00,A01,technical,signal_loss
+2026-11-25T21:00:00,A01,technical,signal_loss
+2026-11-29T19:00:00,A02,audience,competitor_event
+2026-11-29T20:00:00,A02,audience,competitor_event
+2026-12-08T14:00:00,A03,technical,regional_internet_outage
+2026-12-08T15:00:00,A03,technical,regional_internet_outage
+2026-12-08T16:00:00,A03,technical,regional_internet_outage
+2026-12-10T19:00:00,A04,technical,quality_degradation
+2026-12-10T20:00:00,A04,technical,quality_degradation
+2026-12-12T21:00:00,A05,audience,audience_spike
+2026-12-12T22:00:00,A05,audience,audience_spike

@@ -63,8 +63,8 @@ def test_scenario_and_population():
     cfg = load_scenario()
     assert len(period_days(cfg)) == 28
     pop = build_population(cfg)
-    assert len(pop["viewers"]) == 48 and len(pop["households"]) == 24
-    assert len({v["viewer-id"] for v in pop["viewers"]}) == 48
+    assert len(pop["viewers"]) == 120 and len(pop["households"]) == 60
+    assert len({v["viewer-id"] for v in pop["viewers"]}) == 120
     assert pop == build_population(copy.deepcopy(cfg))   # determinístico
 
 

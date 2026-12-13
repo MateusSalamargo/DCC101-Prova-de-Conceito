@@ -18,7 +18,8 @@ broadcaster: rede-alfa
 campaign:
   broadcaster: rede-alfa
   campaignId: "alfa-audiencia-2026q4"
-  filterConfig: ["all"]
+  # nível enxuto: player, zapping (teclas) e camada física
+  filterConfig: ["service", "phyStatus", "device", "deviceStatus", "TV30AoPStatus", "viewer"]
   progressiveDelivery: 60            # minutos (relatórios parciais por hora)
   deliveryURLs: ["https://coletor.rede-alfa.poc.local/amm/reports"]
   signatureRetrievalURL: "https://assinaturas.rede-alfa.poc.local/amm/signature"
@@ -46,8 +47,8 @@ services:
   - {id: rede-delta, role: concorrente, perfil: "infantil e educativo",     base_share: 0.15, peaks: [[7, 10], [15, 18]]}
 
 # --- Telespectadores (categoria "viewer" + contexto <service-globalServiceID, viewer-id>) ---
-households: 24
-viewers_per_household: 2     # 48 telespectadores no total
+households: 60
+viewers_per_household: 2     # 120 telespectadores no total (amostra grande o bastante para a audiência por hora não ser só ruído)
 cities:
   - {name: "São Paulo", zipCode: "01310-100", lat: -23.5614, lon: -46.6559}
   - {name: "Rio de Janeiro", zipCode: "20040-020", lat: -22.9035, lon: -43.1763}
@@ -59,11 +60,11 @@ devices:
   - {manufacturer: "FabricanteB", model: "SmartX-55", os: "AndroidTV", os_version: "13", prp: "1.2.0", aop: "1.0.2", profile: "full"}
   - {manufacturer: "FabricanteC", model: "BoxT3", os: "LinuxSTB", os_version: "6.1", prp: "1.1.5", aop: "1.0.1", profile: "basic"}
 segments:   # arquétipos de comportamento (pesos de preferência por serviço)
-  - {name: "noticias-madrugador", count: 10, prefs: {rede-alfa: 0.2, rede-beta: 0.6, rede-gama: 0.1, rede-delta: 0.1}, hours_per_day: 3.0, maxContentRating: ["16", "18"], parentalControl: 0.0, closedCaptioning: 0.10, audioDescription: 0.02}
-  - {name: "novela-noturno",      count: 12, prefs: {rede-alfa: 0.65, rede-beta: 0.15, rede-gama: 0.15, rede-delta: 0.05}, hours_per_day: 4.0, maxContentRating: ["14", "16"], parentalControl: 0.1, closedCaptioning: 0.15, audioDescription: 0.03}
-  - {name: "esporte",            count: 10, prefs: {rede-alfa: 0.15, rede-beta: 0.10, rede-gama: 0.70, rede-delta: 0.05}, hours_per_day: 3.5, maxContentRating: ["16", "18"], parentalControl: 0.0, closedCaptioning: 0.05, audioDescription: 0.01}
-  - {name: "jovem-conectado",    count: 10, prefs: {rede-alfa: 0.25, rede-beta: 0.15, rede-gama: 0.45, rede-delta: 0.15}, hours_per_day: 2.0, maxContentRating: ["14", "16", "18"], parentalControl: 0.0, closedCaptioning: 0.40, audioDescription: 0.00}
-  - {name: "familia-infantil",   count: 6,  prefs: {rede-alfa: 0.20, rede-beta: 0.05, rede-gama: 0.05, rede-delta: 0.70}, hours_per_day: 3.0, maxContentRating: ["L", "10"], parentalControl: 0.9, closedCaptioning: 0.10, audioDescription: 0.05}
+  - {name: "noticias-madrugador", count: 25, prefs: {rede-alfa: 0.2, rede-beta: 0.6, rede-gama: 0.1, rede-delta: 0.1}, hours_per_day: 3.0, maxContentRating: ["16", "18"], parentalControl: 0.0, closedCaptioning: 0.10, audioDescription: 0.02}
+  - {name: "novela-noturno",      count: 30, prefs: {rede-alfa: 0.65, rede-beta: 0.15, rede-gama: 0.15, rede-delta: 0.05}, hours_per_day: 4.0, maxContentRating: ["14", "16"], parentalControl: 0.1, closedCaptioning: 0.15, audioDescription: 0.03}
+  - {name: "esporte",            count: 25, prefs: {rede-alfa: 0.15, rede-beta: 0.10, rede-gama: 0.70, rede-delta: 0.05}, hours_per_day: 3.5, maxContentRating: ["16", "18"], parentalControl: 0.0, closedCaptioning: 0.05, audioDescription: 0.01}
+  - {name: "jovem-conectado",    count: 25, prefs: {rede-alfa: 0.25, rede-beta: 0.15, rede-gama: 0.45, rede-delta: 0.15}, hours_per_day: 2.0, maxContentRating: ["14", "16", "18"], parentalControl: 0.0, closedCaptioning: 0.40, audioDescription: 0.00}
+  - {name: "familia-infantil",   count: 15,  prefs: {rede-alfa: 0.20, rede-beta: 0.05, rede-gama: 0.05, rede-delta: 0.70}, hours_per_day: 3.0, maxContentRating: ["L", "10"], parentalControl: 0.9, closedCaptioning: 0.10, audioDescription: 0.05}
 
 # --- Anomalias injetadas (verdade-terreno para avaliar a detecção) ---
 # origin: technical = deixa rastro nos relatórios (phyStatus, player, conectividade);
@@ -72,7 +73,7 @@ segments:   # arquétipos de comportamento (pesos de preferência por serviço)
 # e a emissora não vê para onde o telespectador foi (a sessão apenas entra em "paused").
 anomalies:
   - {id: A01, origin: technical, type: signal_loss,              date: "2026-11-25", from: "20:00", to: "21:30", service: rede-alfa, effect: {audience_factor: 0.05, cnr_drop_db: 18}}
-  - {id: A02, origin: audience,  type: competitor_event,         date: "2026-11-29", from: "16:00", to: "18:00", competitor: rede-gama, effect: {audience_factor: 0.7}}
+  - {id: A02, origin: audience,  type: competitor_event,         date: "2026-11-29", from: "19:00", to: "21:00", competitor: rede-gama, effect: {audience_factor: 0.5}}
   - {id: A03, origin: technical, type: regional_internet_outage, date: "2026-12-08", from: "14:00", to: "16:30", city: "Curitiba", effect: {hasInternetConnectivity: false, delivery_delayed: true}}
   - {id: A04, origin: technical, type: quality_degradation,      date: "2026-12-10", from: "19:30", to: "21:00", service: rede-alfa, effect: {videoAvgBitrate_factor: 0.4, videoResolution: [1280, 720]}}
   - {id: A05, origin: audience,  type: audience_spike,           date: "2026-12-12", from: "21:00", to: "22:30", service: rede-alfa, effect: {audience_factor: 1.6}}
