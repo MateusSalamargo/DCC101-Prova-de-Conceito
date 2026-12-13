@@ -1,0 +1,86 @@
+{
+  "am-session-header": {
+    "service-globalServiceID": "urn:eidr:10.5239:7A10-0001",
+    "viewer-id": "7b5ceb09-0d57-50c3-8b3b-50b9574fa1dd",
+    "session-handle": 1,
+    "session-reportId": "3f2b8c1e-8a47-4f0e-9d55-0c6a1e2b7d10",
+    "session-campaignId": "alfa-audiencia-2026q4",
+    "session-startTime": "2026-11-16T19:00:00-03:00",
+    "session-finishTime": "2026-11-16T23:59:59-03:00",
+    "session-state": "collecting",
+    "session-deliveryURLs": [
+      "https://coletor.rede-alfa.poc.local/amm/reports"
+    ]
+  },
+  "am-session-initstatus": {
+    "viewer-nickname": "viewer001",
+    "viewer-parentalControl": false,
+    "viewer-maxContentRating": "14",
+    "viewer-audioLanguage": "por",
+    "viewer-closedCaptioningLanguage": "por",
+    "viewer-userInterfaceLanguage": "pt-BR",
+    "viewer-closedCaptioning": true,
+    "viewer-audioDescription": false,
+    "device-receiverUUID": "89ac317d-0a49-5426-9d2f-17762948ee40",
+    "TV30AoP-zipCode": "80010-000",
+    "TV30AoP-geolocation": [
+      -25.4284,
+      -49.2733,
+      500.0
+    ],
+    "device-manufacturer": "FabricanteA",
+    "device-model": "TV3-A100",
+    "device-operatingSystem": "LinuxTV",
+    "device-operatingSystemVersion": "5.4",
+    "device-versionPRP": "1.2.0",
+    "device-versionTV30AoP": "1.0.3",
+    "device-receiverProfile": "full",
+    "service-bsid": 1001,
+    "service-serviceId": 1,
+    "service-appName": "RedeAlfaTV3",
+    "phy-dttSystem": "TV3.0",
+    "phy-dttFrequency": 551.0,
+    "phy-dttBandwidth": 6.0,
+    "phy-dttPol1CNR": 22.4,
+    "phy-dttPLPs": [
+      0,
+      1
+    ],
+    "device-hasInternetConnectivity": true,
+    "device-hasNetworkConnectivity": true,
+    "device-audioMixerVolume": 40,
+    "TV30AoP-pmplayer": {
+      "state": "playing",
+      "contentID": "novela-cap-001",
+      "vol": 40,
+      "videoResolution": [
+        1920,
+        1080
+      ],
+      "videoAvgBitrate": 6500,
+      "audioAvgBitRate": 192
+    }
+  },
+  "am-session-event": [
+    {
+      "timestamp": "2026-11-16T19:00:05-03:00",
+      "category": "viewer",
+      "object": "viewer-keyPressed",
+      "newvalue": "CHANNEL_UP"
+    },
+    {
+      "timestamp": "2026-11-16T19:12:40-03:00",
+      "category": "TV30AoPStatus",
+      "object": "TV30AoP-pmplayer",
+      "newvalue": {
+        "state": "paused"
+      }
+    },
+    {
+      "timestamp": "2026-11-16T19:13:10-03:00",
+      "category": "phyStatus",
+      "object": "phy-dttPol1CNR",
+      "newvalue": 21.9
+    }
+  ]
+}

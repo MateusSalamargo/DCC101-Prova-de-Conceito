@@ -1,0 +1,1384 @@
+{
+  "scenario": {
+    "name": "PoC AMM - Rede TV 3.0 sintética",
+    "seed": 3018,
+    "timezone": "America/Sao_Paulo",
+    "utc_offset": "-03:00"
+  },
+  "broadcaster": "rede-alfa",
+  "privacy": {
+    "purpose": "dpv:ServiceUsageAnalytics",
+    "consent_rate": 0.85
+  },
+  "period": {
+    "start": "2026-11-16",
+    "end": "2026-12-13",
+    "train_until": "2026-12-06",
+    "days": [
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13"
+    ]
+  },
+  "campaign": {
+    "broadcaster": "rede-alfa",
+    "campaignId": "alfa-audiencia-2026q4",
+    "filterConfig": [
+      "all"
+    ],
+    "progressiveDelivery": 60,
+    "deliveryURLs": [
+      "https://coletor.rede-alfa.poc.local/amm/reports"
+    ],
+    "signatureRetrievalURL": "https://assinaturas.rede-alfa.poc.local/amm/signature"
+  },
+  "services": [
+    {
+      "id": "rede-alfa",
+      "role": "propria",
+      "globalServiceID": "urn:eidr:10.5239:7A10-0001",
+      "bsid": 1001,
+      "serviceId": 1,
+      "appName": "RedeAlfaTV3",
+      "perfil": "generalista (novela, jornal, filmes)",
+      "base_share": 0.35,
+      "peaks": [
+        [
+          12,
+          13
+        ],
+        [
+          19,
+          23
+        ]
+      ],
+      "phy": {
+        "frequency_mhz": 551.0,
+        "bandwidth_mhz": 6.0,
+        "system": "TV3.0",
+        "plps": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "rede-beta",
+      "role": "concorrente",
+      "perfil": "jornalismo e variedades",
+      "base_share": 0.25,
+      "peaks": [
+        [
+          6,
+          9
+        ],
+        [
+          18,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "rede-gama",
+      "role": "concorrente",
+      "perfil": "esportes e filmes",
+      "base_share": 0.25,
+      "peaks": [
+        [
+          14,
+          18
+        ],
+        [
+          21,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "rede-delta",
+      "role": "concorrente",
+      "perfil": "infantil e educativo",
+      "base_share": 0.15,
+      "peaks": [
+        [
+          7,
+          10
+        ],
+        [
+          15,
+          18
+        ]
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "name": "noticias-madrugador",
+      "count": 10,
+      "prefs": {
+        "rede-alfa": 0.2,
+        "rede-beta": 0.6,
+        "rede-gama": 0.1,
+        "rede-delta": 0.1
+      },
+      "hours_per_day": 3.0,
+      "maxContentRating": [
+        "16",
+        "18"
+      ],
+      "parentalControl": 0.0,
+      "closedCaptioning": 0.1,
+      "audioDescription": 0.02
+    },
+    {
+      "name": "novela-noturno",
+      "count": 12,
+      "prefs": {
+        "rede-alfa": 0.65,
+        "rede-beta": 0.15,
+        "rede-gama": 0.15,
+        "rede-delta": 0.05
+      },
+      "hours_per_day": 4.0,
+      "maxContentRating": [
+        "14",
+        "16"
+      ],
+      "parentalControl": 0.1,
+      "closedCaptioning": 0.15,
+      "audioDescription": 0.03
+    },
+    {
+      "name": "esporte",
+      "count": 10,
+      "prefs": {
+        "rede-alfa": 0.15,
+        "rede-beta": 0.1,
+        "rede-gama": 0.7,
+        "rede-delta": 0.05
+      },
+      "hours_per_day": 3.5,
+      "maxContentRating": [
+        "16",
+        "18"
+      ],
+      "parentalControl": 0.0,
+      "closedCaptioning": 0.05,
+      "audioDescription": 0.01
+    },
+    {
+      "name": "jovem-conectado",
+      "count": 10,
+      "prefs": {
+        "rede-alfa": 0.25,
+        "rede-beta": 0.15,
+        "rede-gama": 0.45,
+        "rede-delta": 0.15
+      },
+      "hours_per_day": 2.0,
+      "maxContentRating": [
+        "14",
+        "16",
+        "18"
+      ],
+      "parentalControl": 0.0,
+      "closedCaptioning": 0.4,
+      "audioDescription": 0.0
+    },
+    {
+      "name": "familia-infantil",
+      "count": 6,
+      "prefs": {
+        "rede-alfa": 0.2,
+        "rede-beta": 0.05,
+        "rede-gama": 0.05,
+        "rede-delta": 0.7
+      },
+      "hours_per_day": 3.0,
+      "maxContentRating": [
+        "L",
+        "10"
+      ],
+      "parentalControl": 0.9,
+      "closedCaptioning": 0.1,
+      "audioDescription": 0.05
+    }
+  ],
+  "anomalies": [
+    {
+      "id": "A01",
+      "origin": "technical",
+      "type": "signal_loss",
+      "date": "2026-11-25",
+      "from": "20:00",
+      "to": "21:30",
+      "service": "rede-alfa",
+      "effect": {
+        "audience_factor": 0.05,
+        "cnr_drop_db": 18
+      }
+    },
+    {
+      "id": "A02",
+      "origin": "audience",
+      "type": "competitor_event",
+      "date": "2026-11-29",
+      "from": "16:00",
+      "to": "18:00",
+      "competitor": "rede-gama",
+      "effect": {
+        "audience_factor": 0.7
+      }
+    },
+    {
+      "id": "A03",
+      "origin": "technical",
+      "type": "regional_internet_outage",
+      "date": "2026-12-08",
+      "from": "14:00",
+      "to": "16:30",
+      "city": "Curitiba",
+      "effect": {
+        "hasInternetConnectivity": false,
+        "delivery_delayed": true
+      }
+    },
+    {
+      "id": "A04",
+      "origin": "technical",
+      "type": "quality_degradation",
+      "date": "2026-12-10",
+      "from": "19:30",
+      "to": "21:00",
+      "service": "rede-alfa",
+      "effect": {
+        "videoAvgBitrate_factor": 0.4,
+        "videoResolution": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "id": "A05",
+      "origin": "audience",
+      "type": "audience_spike",
+      "date": "2026-12-12",
+      "from": "21:00",
+      "to": "22:30",
+      "service": "rede-alfa",
+      "effect": {
+        "audience_factor": 1.6
+      }
+    }
+  ],
+  "households": [
+    {
+      "device-receiverUUID": "89ac317d-0a49-5426-9d2f-17762948ee40",
+      "city": "Curitiba",
+      "TV30AoP-zipCode": "80010-000",
+      "TV30AoP-geolocation": [
+        -25.4284,
+        -49.2733,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "67ae17b7-34e8-5841-b130-9b7209980f6b",
+      "city": "Rio de Janeiro",
+      "TV30AoP-zipCode": "20040-020",
+      "TV30AoP-geolocation": [
+        -22.9035,
+        -43.1763,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteC",
+      "device-model": "BoxT3",
+      "device-operatingSystem": "LinuxSTB",
+      "device-operatingSystemVersion": "6.1",
+      "device-versionPRP": "1.1.5",
+      "device-versionTV30AoP": "1.0.1",
+      "device-receiverProfile": "basic"
+    },
+    {
+      "device-receiverUUID": "6786b0ca-d72e-5c95-a284-77ec7ffa540b",
+      "city": "Rio de Janeiro",
+      "TV30AoP-zipCode": "20040-020",
+      "TV30AoP-geolocation": [
+        -22.9035,
+        -43.1763,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteB",
+      "device-model": "SmartX-55",
+      "device-operatingSystem": "AndroidTV",
+      "device-operatingSystemVersion": "13",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.2",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "726ab5bf-e61d-5241-b9e9-229103e8721d",
+      "city": "Salvador",
+      "TV30AoP-zipCode": "40020-000",
+      "TV30AoP-geolocation": [
+        -12.9714,
+        -38.5014,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteC",
+      "device-model": "BoxT3",
+      "device-operatingSystem": "LinuxSTB",
+      "device-operatingSystemVersion": "6.1",
+      "device-versionPRP": "1.1.5",
+      "device-versionTV30AoP": "1.0.1",
+      "device-receiverProfile": "basic"
+    },
+    {
+      "device-receiverUUID": "c99242a3-cbd5-5826-8a4d-ba96fec015e0",
+      "city": "Salvador",
+      "TV30AoP-zipCode": "40020-000",
+      "TV30AoP-geolocation": [
+        -12.9714,
+        -38.5014,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "5e24a664-e933-56f6-ae9c-50c15f1c598b",
+      "city": "Curitiba",
+      "TV30AoP-zipCode": "80010-000",
+      "TV30AoP-geolocation": [
+        -25.4284,
+        -49.2733,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "5f826ce2-b904-51fe-8622-801b05319d29",
+      "city": "Curitiba",
+      "TV30AoP-zipCode": "80010-000",
+      "TV30AoP-geolocation": [
+        -25.4284,
+        -49.2733,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteC",
+      "device-model": "BoxT3",
+      "device-operatingSystem": "LinuxSTB",
+      "device-operatingSystemVersion": "6.1",
+      "device-versionPRP": "1.1.5",
+      "device-versionTV30AoP": "1.0.1",
+      "device-receiverProfile": "basic"
+    },
+    {
+      "device-receiverUUID": "565e95b9-ddbf-5e4b-8fdc-e6b050d55ada",
+      "city": "Rio de Janeiro",
+      "TV30AoP-zipCode": "20040-020",
+      "TV30AoP-geolocation": [
+        -22.9035,
+        -43.1763,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "4b8538d3-e01d-58d9-bb1f-f9507b0b2514",
+      "city": "Belo Horizonte",
+      "TV30AoP-zipCode": "30130-000",
+      "TV30AoP-geolocation": [
+        -19.9167,
+        -43.9345,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteB",
+      "device-model": "SmartX-55",
+      "device-operatingSystem": "AndroidTV",
+      "device-operatingSystemVersion": "13",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.2",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "a53914b8-a1c4-512f-8978-ba1e37796ed0",
+      "city": "Rio de Janeiro",
+      "TV30AoP-zipCode": "20040-020",
+      "TV30AoP-geolocation": [
+        -22.9035,
+        -43.1763,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteC",
+      "device-model": "BoxT3",
+      "device-operatingSystem": "LinuxSTB",
+      "device-operatingSystemVersion": "6.1",
+      "device-versionPRP": "1.1.5",
+      "device-versionTV30AoP": "1.0.1",
+      "device-receiverProfile": "basic"
+    },
+    {
+      "device-receiverUUID": "fcd7d58e-0c3b-5477-9882-50db352641b7",
+      "city": "São Paulo",
+      "TV30AoP-zipCode": "01310-100",
+      "TV30AoP-geolocation": [
+        -23.5614,
+        -46.6559,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "ed7c74cf-ace1-51fb-8bd8-0f43a1c45deb",
+      "city": "Salvador",
+      "TV30AoP-zipCode": "40020-000",
+      "TV30AoP-geolocation": [
+        -12.9714,
+        -38.5014,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "c0557c96-994c-5bfb-8f30-72c60731a393",
+      "city": "Salvador",
+      "TV30AoP-zipCode": "40020-000",
+      "TV30AoP-geolocation": [
+        -12.9714,
+        -38.5014,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteC",
+      "device-model": "BoxT3",
+      "device-operatingSystem": "LinuxSTB",
+      "device-operatingSystemVersion": "6.1",
+      "device-versionPRP": "1.1.5",
+      "device-versionTV30AoP": "1.0.1",
+      "device-receiverProfile": "basic"
+    },
+    {
+      "device-receiverUUID": "241cf319-7499-5660-b0c3-23cbb19838a5",
+      "city": "Belo Horizonte",
+      "TV30AoP-zipCode": "30130-000",
+      "TV30AoP-geolocation": [
+        -19.9167,
+        -43.9345,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteC",
+      "device-model": "BoxT3",
+      "device-operatingSystem": "LinuxSTB",
+      "device-operatingSystemVersion": "6.1",
+      "device-versionPRP": "1.1.5",
+      "device-versionTV30AoP": "1.0.1",
+      "device-receiverProfile": "basic"
+    },
+    {
+      "device-receiverUUID": "9cd89403-f05c-55cb-9636-691b63310429",
+      "city": "Belo Horizonte",
+      "TV30AoP-zipCode": "30130-000",
+      "TV30AoP-geolocation": [
+        -19.9167,
+        -43.9345,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteC",
+      "device-model": "BoxT3",
+      "device-operatingSystem": "LinuxSTB",
+      "device-operatingSystemVersion": "6.1",
+      "device-versionPRP": "1.1.5",
+      "device-versionTV30AoP": "1.0.1",
+      "device-receiverProfile": "basic"
+    },
+    {
+      "device-receiverUUID": "59ccdc6d-394f-5234-9073-ff6d74d356b3",
+      "city": "São Paulo",
+      "TV30AoP-zipCode": "01310-100",
+      "TV30AoP-geolocation": [
+        -23.5614,
+        -46.6559,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "788bf748-0d20-5ff9-a70d-47b55342e69d",
+      "city": "Belo Horizonte",
+      "TV30AoP-zipCode": "30130-000",
+      "TV30AoP-geolocation": [
+        -19.9167,
+        -43.9345,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteC",
+      "device-model": "BoxT3",
+      "device-operatingSystem": "LinuxSTB",
+      "device-operatingSystemVersion": "6.1",
+      "device-versionPRP": "1.1.5",
+      "device-versionTV30AoP": "1.0.1",
+      "device-receiverProfile": "basic"
+    },
+    {
+      "device-receiverUUID": "42cd9a34-eae4-5686-ad44-e92f547e2cff",
+      "city": "Salvador",
+      "TV30AoP-zipCode": "40020-000",
+      "TV30AoP-geolocation": [
+        -12.9714,
+        -38.5014,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteB",
+      "device-model": "SmartX-55",
+      "device-operatingSystem": "AndroidTV",
+      "device-operatingSystemVersion": "13",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.2",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "36901c5e-f57c-54dd-981d-126cf994a3cd",
+      "city": "Curitiba",
+      "TV30AoP-zipCode": "80010-000",
+      "TV30AoP-geolocation": [
+        -25.4284,
+        -49.2733,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteB",
+      "device-model": "SmartX-55",
+      "device-operatingSystem": "AndroidTV",
+      "device-operatingSystemVersion": "13",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.2",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "3dc02d1c-6a26-5b61-8268-d30b4c553509",
+      "city": "São Paulo",
+      "TV30AoP-zipCode": "01310-100",
+      "TV30AoP-geolocation": [
+        -23.5614,
+        -46.6559,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteC",
+      "device-model": "BoxT3",
+      "device-operatingSystem": "LinuxSTB",
+      "device-operatingSystemVersion": "6.1",
+      "device-versionPRP": "1.1.5",
+      "device-versionTV30AoP": "1.0.1",
+      "device-receiverProfile": "basic"
+    },
+    {
+      "device-receiverUUID": "1b365566-d85a-5636-9f01-b26cedba5b36",
+      "city": "Belo Horizonte",
+      "TV30AoP-zipCode": "30130-000",
+      "TV30AoP-geolocation": [
+        -19.9167,
+        -43.9345,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "e82c7ccc-aacb-56ac-9e97-565de4b39da7",
+      "city": "Belo Horizonte",
+      "TV30AoP-zipCode": "30130-000",
+      "TV30AoP-geolocation": [
+        -19.9167,
+        -43.9345,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "23f11739-f280-5595-bb90-f3297c88a980",
+      "city": "Salvador",
+      "TV30AoP-zipCode": "40020-000",
+      "TV30AoP-geolocation": [
+        -12.9714,
+        -38.5014,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteA",
+      "device-model": "TV3-A100",
+      "device-operatingSystem": "LinuxTV",
+      "device-operatingSystemVersion": "5.4",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.3",
+      "device-receiverProfile": "full"
+    },
+    {
+      "device-receiverUUID": "57583bcf-525d-526f-b24b-32cb4bb9b08a",
+      "city": "São Paulo",
+      "TV30AoP-zipCode": "01310-100",
+      "TV30AoP-geolocation": [
+        -23.5614,
+        -46.6559,
+        500.0
+      ],
+      "device-manufacturer": "FabricanteB",
+      "device-model": "SmartX-55",
+      "device-operatingSystem": "AndroidTV",
+      "device-operatingSystemVersion": "13",
+      "device-versionPRP": "1.2.0",
+      "device-versionTV30AoP": "1.0.2",
+      "device-receiverProfile": "full"
+    }
+  ],
+  "viewers": [
+    {
+      "viewer-id": "7b5ceb09-0d57-50c3-8b3b-50b9574fa1dd",
+      "viewer-nickname": "viewer001",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "jovem-conectado",
+      "receiver": "89ac317d-0a49-5426-9d2f-17762948ee40",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": true,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "de458aea-e0a4-507e-90f5-824c0a963c27",
+      "viewer-nickname": "viewer002",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "esporte",
+      "receiver": "89ac317d-0a49-5426-9d2f-17762948ee40",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "ab78ea9a-d4d6-59a0-a04c-3ad885be67ba",
+      "viewer-nickname": "viewer003",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "esporte",
+      "receiver": "67ae17b7-34e8-5841-b130-9b7209980f6b",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "bfeb2904-86f1-5f61-b65e-7b5ecc6c5adb",
+      "viewer-nickname": "viewer004",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "67ae17b7-34e8-5841-b130-9b7209980f6b",
+      "viewer-parentalControl": true,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "904893b6-783a-5268-a63e-8e75c48a018c",
+      "viewer-nickname": "viewer005",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "novela-noturno",
+      "receiver": "6786b0ca-d72e-5c95-a284-77ec7ffa540b",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": true,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "7d109bf3-7922-56c3-89bb-d842906f8da4",
+      "viewer-nickname": "viewer006",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "6786b0ca-d72e-5c95-a284-77ec7ffa540b",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "3bd29070-5c29-585a-a4c7-b9c9a00ce9fb",
+      "viewer-nickname": "viewer007",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "familia-infantil",
+      "receiver": "726ab5bf-e61d-5241-b9e9-229103e8721d",
+      "viewer-parentalControl": true,
+      "viewer-maxContentRating": "10",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": true
+    },
+    {
+      "viewer-id": "41f94815-5691-5c28-aee2-1a0568d87db4",
+      "viewer-nickname": "viewer008",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "jovem-conectado",
+      "receiver": "726ab5bf-e61d-5241-b9e9-229103e8721d",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "e4425cef-b2db-5158-be12-60821f1369c1",
+      "viewer-nickname": "viewer009",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "jovem-conectado",
+      "receiver": "c99242a3-cbd5-5826-8a4d-ba96fec015e0",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "8a2fbc82-fdda-5cc2-b8c5-c4b7a2492dbf",
+      "viewer-nickname": "viewer010",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "esporte",
+      "receiver": "c99242a3-cbd5-5826-8a4d-ba96fec015e0",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "08e6151d-92d9-55ad-98a0-922b60ef3e20",
+      "viewer-nickname": "viewer011",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "jovem-conectado",
+      "receiver": "5e24a664-e933-56f6-ae9c-50c15f1c598b",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "e8f40e1c-f418-51a6-a212-ec3e66621684",
+      "viewer-nickname": "viewer012",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "jovem-conectado",
+      "receiver": "5e24a664-e933-56f6-ae9c-50c15f1c598b",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "93372942-7391-5392-99cd-9b83f8e23acf",
+      "viewer-nickname": "viewer013",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "noticias-madrugador",
+      "receiver": "5f826ce2-b904-51fe-8622-801b05319d29",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "1e1a8fa8-8ff1-5118-8f2b-868485b3c749",
+      "viewer-nickname": "viewer014",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "5f826ce2-b904-51fe-8622-801b05319d29",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "e631778a-121b-5208-866f-e4e8bbf05681",
+      "viewer-nickname": "viewer015",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "jovem-conectado",
+      "receiver": "565e95b9-ddbf-5e4b-8fdc-e6b050d55ada",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": true,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "01d5a911-80dc-5f40-a210-ce629485e8ab",
+      "viewer-nickname": "viewer016",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "familia-infantil",
+      "receiver": "565e95b9-ddbf-5e4b-8fdc-e6b050d55ada",
+      "viewer-parentalControl": true,
+      "viewer-maxContentRating": "L",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "31c1e669-6b5b-58f9-8ebe-5755d67b7dce",
+      "viewer-nickname": "viewer017",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "esporte",
+      "receiver": "4b8538d3-e01d-58d9-bb1f-f9507b0b2514",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "6cbee431-4d36-5dde-9503-a769e71b0008",
+      "viewer-nickname": "viewer018",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "esporte",
+      "receiver": "4b8538d3-e01d-58d9-bb1f-f9507b0b2514",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "7ab3261a-3fe4-546e-bbdb-909239ef1a16",
+      "viewer-nickname": "viewer019",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "a53914b8-a1c4-512f-8978-ba1e37796ed0",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "3601efd6-8fb4-5c74-a8f5-f44eba2b17f5",
+      "viewer-nickname": "viewer020",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "esporte",
+      "receiver": "a53914b8-a1c4-512f-8978-ba1e37796ed0",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "8305d263-992b-500f-8bc5-6c8edc246859",
+      "viewer-nickname": "viewer021",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "familia-infantil",
+      "receiver": "fcd7d58e-0c3b-5477-9882-50db352641b7",
+      "viewer-parentalControl": true,
+      "viewer-maxContentRating": "10",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "8f8bcedf-f22b-578e-8287-9d174efa19b4",
+      "viewer-nickname": "viewer022",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "jovem-conectado",
+      "receiver": "fcd7d58e-0c3b-5477-9882-50db352641b7",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "6dd4eff1-55fd-5fb0-b0a0-4b61bf28e4ab",
+      "viewer-nickname": "viewer023",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "esporte",
+      "receiver": "ed7c74cf-ace1-51fb-8bd8-0f43a1c45deb",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "6163d77d-9223-5b9a-b851-0eebdb67e128",
+      "viewer-nickname": "viewer024",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "jovem-conectado",
+      "receiver": "ed7c74cf-ace1-51fb-8bd8-0f43a1c45deb",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": true,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "7eea0df8-0612-55a5-906b-8925244277a7",
+      "viewer-nickname": "viewer025",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "c0557c96-994c-5bfb-8f30-72c60731a393",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "e9a6f72c-671e-50ba-97bb-a635e92bc52e",
+      "viewer-nickname": "viewer026",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "familia-infantil",
+      "receiver": "c0557c96-994c-5bfb-8f30-72c60731a393",
+      "viewer-parentalControl": true,
+      "viewer-maxContentRating": "L",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "9ff72215-7cdd-5f22-8011-6fe0ca1fc069",
+      "viewer-nickname": "viewer027",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "241cf319-7499-5660-b0c3-23cbb19838a5",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "ee5499ff-7ade-585b-b153-02a2341116d4",
+      "viewer-nickname": "viewer028",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "novela-noturno",
+      "receiver": "241cf319-7499-5660-b0c3-23cbb19838a5",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": true,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "692f4482-758a-5839-ac4a-4e144ba43f50",
+      "viewer-nickname": "viewer029",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "familia-infantil",
+      "receiver": "9cd89403-f05c-55cb-9636-691b63310429",
+      "viewer-parentalControl": true,
+      "viewer-maxContentRating": "10",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "4f5b471e-ef5e-523c-b7de-81d1bcbf5b5c",
+      "viewer-nickname": "viewer030",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "jovem-conectado",
+      "receiver": "9cd89403-f05c-55cb-9636-691b63310429",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "2dda0e02-bc97-509e-a6a8-e545d3734d9a",
+      "viewer-nickname": "viewer031",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "jovem-conectado",
+      "receiver": "59ccdc6d-394f-5234-9073-ff6d74d356b3",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "8a1872bb-ccbd-5c79-bea8-3906ac8c2901",
+      "viewer-nickname": "viewer032",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "familia-infantil",
+      "receiver": "59ccdc6d-394f-5234-9073-ff6d74d356b3",
+      "viewer-parentalControl": true,
+      "viewer-maxContentRating": "10",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": true
+    },
+    {
+      "viewer-id": "204f87fd-09a1-50d8-9af6-f151ca091e7a",
+      "viewer-nickname": "viewer033",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "noticias-madrugador",
+      "receiver": "788bf748-0d20-5ff9-a70d-47b55342e69d",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "50bb1128-71c4-5b10-acf4-e9ad4c16cd18",
+      "viewer-nickname": "viewer034",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "noticias-madrugador",
+      "receiver": "788bf748-0d20-5ff9-a70d-47b55342e69d",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "94d6f4d0-dae5-5cf4-b16a-8b620e82b81b",
+      "viewer-nickname": "viewer035",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "42cd9a34-eae4-5686-ad44-e92f547e2cff",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "57ce8bb0-bb91-57d4-a025-32c80a2cfe69",
+      "viewer-nickname": "viewer036",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "esporte",
+      "receiver": "42cd9a34-eae4-5686-ad44-e92f547e2cff",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "5663c2f5-dc32-5780-906f-24dcd8fcf9f5",
+      "viewer-nickname": "viewer037",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "noticias-madrugador",
+      "receiver": "36901c5e-f57c-54dd-981d-126cf994a3cd",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "f510c767-2cb8-57e5-9e07-0c21f098db6c",
+      "viewer-nickname": "viewer038",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "esporte",
+      "receiver": "36901c5e-f57c-54dd-981d-126cf994a3cd",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "21fd3df0-1d94-534c-8904-8192933f47d4",
+      "viewer-nickname": "viewer039",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "noticias-madrugador",
+      "receiver": "3dc02d1c-6a26-5b61-8268-d30b4c553509",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "37034fb6-c83b-5b94-a4dd-910919e26a06",
+      "viewer-nickname": "viewer040",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "3dc02d1c-6a26-5b61-8268-d30b4c553509",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "14ae3735-8d6d-5d2b-86e4-01264b1c2ec2",
+      "viewer-nickname": "viewer041",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "noticias-madrugador",
+      "receiver": "1b365566-d85a-5636-9f01-b26cedba5b36",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "fcd4333c-d5f0-5fa4-99d4-f1f452cf9c6e",
+      "viewer-nickname": "viewer042",
+      "consent-ServiceUsageAnalytics": false,
+      "segment": "noticias-madrugador",
+      "receiver": "1b365566-d85a-5636-9f01-b26cedba5b36",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "0533cd15-9ef2-5767-bda4-799b9762a6d4",
+      "viewer-nickname": "viewer043",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "noticias-madrugador",
+      "receiver": "e82c7ccc-aacb-56ac-9e97-565de4b39da7",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "7280d86c-ccac-5ab4-813e-20be8136b179",
+      "viewer-nickname": "viewer044",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "noticias-madrugador",
+      "receiver": "e82c7ccc-aacb-56ac-9e97-565de4b39da7",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "4e1ae3af-eff3-5a98-860b-8cdb5acbd903",
+      "viewer-nickname": "viewer045",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "noticias-madrugador",
+      "receiver": "23f11739-f280-5595-bb90-f3297c88a980",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "16",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "2af86e23-7818-5df8-b0b8-8b14710ff2df",
+      "viewer-nickname": "viewer046",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "23f11739-f280-5595-bb90-f3297c88a980",
+      "viewer-parentalControl": true,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "7ed1fb28-c778-5ec6-bb6c-6106ae7270f4",
+      "viewer-nickname": "viewer047",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "novela-noturno",
+      "receiver": "57583bcf-525d-526f-b24b-32cb4bb9b08a",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "14",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    },
+    {
+      "viewer-id": "d2f3d2fc-7f6a-5965-a539-abe8a39bde09",
+      "viewer-nickname": "viewer048",
+      "consent-ServiceUsageAnalytics": true,
+      "segment": "esporte",
+      "receiver": "57583bcf-525d-526f-b24b-32cb4bb9b08a",
+      "viewer-parentalControl": false,
+      "viewer-maxContentRating": "18",
+      "viewer-audioLanguage": "por",
+      "viewer-closedCaptioningLanguage": "por",
+      "viewer-userInterfaceLanguage": "pt-BR",
+      "viewer-closedCaptioning": false,
+      "viewer-audioDescription": false
+    }
+  ]
+}

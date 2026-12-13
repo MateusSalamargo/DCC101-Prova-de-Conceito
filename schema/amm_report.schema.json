@@ -1,0 +1,2324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://poc.local/schemas/ammReport-1.0-poc.schema.json",
+  "title": "Relatório de medição de audiência (AMM) - schema derivado da Tabela 4 da ABNT NBR 25608:2025",
+  "description": "Schema próprio da PoC (o JSON Schema oficial AMM/ammReport-1.0-202511.schema.json não estava disponível).",
+  "type": "object",
+  "properties": {
+    "am-session-header": {
+      "type": "object",
+      "properties": {
+        "service-globalServiceID": {
+          "type": "string"
+        },
+        "viewer-id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "session-handle": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "session-reportId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "session-campaignId": {
+          "type": "string"
+        },
+        "session-startTime": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})(\\[[^\\]]+\\])*$"
+        },
+        "session-finishTime": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})(\\[[^\\]]+\\])*$"
+        },
+        "session-state": {
+          "type": "string",
+          "enum": [
+            "initializing",
+            "collecting",
+            "paused",
+            "halted",
+            "finished",
+            "authenticating",
+            "delivering",
+            "delivered",
+            "failed"
+          ]
+        },
+        "session-deliveryURLs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "service-globalServiceID",
+        "viewer-id",
+        "session-handle",
+        "session-reportId",
+        "session-campaignId",
+        "session-startTime",
+        "session-finishTime",
+        "session-state",
+        "session-deliveryURLs"
+      ],
+      "additionalProperties": false
+    },
+    "am-session-initstatus": {
+      "type": "object",
+      "properties": {
+        "service-bsid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "service-serviceId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "service-appName": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]{1,20}$"
+        },
+        "phy-dttSystem": {
+          "type": "string"
+        },
+        "phy-dttFrequency": {
+          "type": "number"
+        },
+        "phy-dttBandwidth": {
+          "type": "number"
+        },
+        "phy-dttPol1Power": {
+          "type": "number"
+        },
+        "phy-dttPol2Power": {
+          "type": "number"
+        },
+        "phy-dttPol1CNR": {
+          "type": "number"
+        },
+        "phy-dttPol2CNR": {
+          "type": "number"
+        },
+        "phy-dttPLPs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          }
+        },
+        "phy-dttPol1TxID": {
+          "type": "integer",
+          "minimum": -32768,
+          "maximum": 32767
+        },
+        "phy-dttPol2TxID": {
+          "type": "integer",
+          "minimum": -32768,
+          "maximum": 32767
+        },
+        "device-manufacturer": {
+          "type": "string"
+        },
+        "device-model": {
+          "type": "string"
+        },
+        "device-operatingSystem": {
+          "type": "string"
+        },
+        "device-operatingSystemVersion": {
+          "type": "string"
+        },
+        "device-versionPRP": {
+          "type": "string"
+        },
+        "device-versionTV30AoP": {
+          "type": "string"
+        },
+        "device-receiverUUID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "device-receiverProfile": {
+          "type": "string"
+        },
+        "device-availableNonVolatileMemory": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "device-availableVolatileMemory": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "device-hasNetworkConnectivity": {
+          "type": "boolean"
+        },
+        "device-hasInternetConnectivity": {
+          "type": "boolean"
+        },
+        "device-audioMixerVolume": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "TV30AoP-zipCode": {
+          "type": "string"
+        },
+        "TV30AoP-pmplayer": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "preparing",
+                "prepared",
+                "playing",
+                "paused",
+                "stopped",
+                "idle"
+              ]
+            },
+            "currentMedia": {
+              "type": "string",
+              "format": "uri"
+            },
+            "contentID": {
+              "type": "string"
+            },
+            "pos": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 5,
+              "maxItems": 5
+            },
+            "vol": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "videoResolution": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "videoAvgBitrate": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "audioPreset": {
+              "type": "object"
+            },
+            "audioAvgBitRate": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        "TV30AoP-foregroundAppId": {
+          "type": "string"
+        },
+        "TV30AoP-geolocation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "mpdEventStream": {
+          "type": "object",
+          "properties": {
+            "schemeIdURI": {
+              "type": "string",
+              "format": "uri"
+            },
+            "value": {
+              "type": "string"
+            },
+            "timescale": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "presentationTimeOffset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "event-presentationTime": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "event-duration": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "event-id": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "event-xml": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "schemeIdURI",
+            "timescale",
+            "event-presentationTime",
+            "event-id"
+          ],
+          "additionalProperties": false
+        },
+        "inbandEventStream": {
+          "type": "object",
+          "properties": {
+            "schemeIdURI": {
+              "type": "string",
+              "format": "uri"
+            },
+            "value": {
+              "type": "string"
+            },
+            "timescale": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "event-emsg": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "schemeIdURI",
+            "timescale",
+            "event-emsg"
+          ],
+          "additionalProperties": false
+        },
+        "mpdRemoteContent": {
+          "type": "object",
+          "properties": {
+            "periodId": {
+              "type": "string"
+            },
+            "alternativeMpdUri": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "periodId",
+            "alternativeMpdUri"
+          ],
+          "additionalProperties": false
+        },
+        "tvapp-availableApps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "appId": {
+                "type": "string"
+              },
+              "appName": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9]{1,20}$"
+              },
+              "appType": {
+                "type": "string"
+              },
+              "controlCode": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "entryPoint": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "appId",
+              "appName",
+              "appType",
+              "controlCode",
+              "state",
+              "entryPoint"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "tvapp-preparationEvent": {
+          "type": "object",
+          "properties": {
+            "transition": {
+              "type": "string"
+            },
+            "occurrences": {
+              "type": "integer"
+            },
+            "component": {
+              "type": "string"
+            },
+            "interface": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "transition",
+            "occurrences",
+            "component",
+            "interface"
+          ],
+          "additionalProperties": false
+        },
+        "tvapp-presentationEvent": {
+          "type": "object",
+          "properties": {
+            "transition": {
+              "type": "string"
+            },
+            "occurrences": {
+              "type": "integer"
+            },
+            "component": {
+              "type": "string"
+            },
+            "interface": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "transition",
+            "occurrences",
+            "component",
+            "interface"
+          ],
+          "additionalProperties": false
+        },
+        "tvapp-attributionEvent": {
+          "type": "object",
+          "properties": {
+            "transition": {
+              "type": "string"
+            },
+            "occurrences": {
+              "type": "integer"
+            },
+            "component": {
+              "type": "string"
+            },
+            "interface": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "transition",
+            "occurrences",
+            "component",
+            "interface"
+          ],
+          "additionalProperties": false
+        },
+        "tvapp-selectionEvent": {
+          "type": "object",
+          "properties": {
+            "transition": {
+              "type": "string"
+            },
+            "occurrences": {
+              "type": "integer"
+            },
+            "component": {
+              "type": "string"
+            },
+            "interface": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "transition",
+            "occurrences",
+            "component",
+            "interface",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        "tvapp-multimodalRecognitionEvent": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "transition": {
+              "type": "string"
+            },
+            "occurrences": {
+              "type": "integer"
+            },
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "transition",
+            "occurrences"
+          ],
+          "additionalProperties": false
+        },
+        "viewer-nickname": {
+          "type": "string"
+        },
+        "viewer-parentalControl": {
+          "type": "boolean"
+        },
+        "viewer-maxContentRating": {
+          "type": "string"
+        },
+        "viewer-audioLanguage": {
+          "type": "string"
+        },
+        "viewer-closedCaptioningLanguage": {
+          "type": "string"
+        },
+        "viewer-userInterfaceLanguage": {
+          "type": "string"
+        },
+        "viewer-closedCaptioning": {
+          "type": "boolean"
+        },
+        "viewer-closedSigning": {
+          "type": "boolean"
+        },
+        "viewer-closedSigningSide": {
+          "type": "string"
+        },
+        "viewer-closedSigningWidth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "viewer-audioDescription": {
+          "type": "boolean"
+        },
+        "viewer-dialogEnhancement": {
+          "type": "boolean"
+        },
+        "viewer-voiceGuidance": {
+          "type": "boolean"
+        },
+        "viewer-keyPressed": {
+          "type": "string"
+        },
+        "viewer-multimodalRecognized": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "voice",
+                "faceExpression",
+                "handPose",
+                "eyeGaze",
+                "touch"
+              ]
+            },
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "patternProperties": {
+        "^viewer-.+": {}
+      },
+      "additionalProperties": false
+    },
+    "am-session-event": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})(\\[[^\\]]+\\])*$"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "service",
+              "phyStatus",
+              "device",
+              "deviceStatus",
+              "TV30AoPConfig",
+              "TV30AoPStatus",
+              "tvappStatus",
+              "viewer",
+              "viewerBroadcasterAttr"
+            ]
+          },
+          "object": {
+            "type": "string"
+          },
+          "newvalue": {}
+        },
+        "required": [
+          "timestamp",
+          "category",
+          "object",
+          "newvalue"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "properties": {
+              "category": {
+                "const": "service"
+              },
+              "object": {
+                "enum": [
+                  "service-bsid",
+                  "service-serviceId",
+                  "service-appName"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "category": {
+                "const": "phyStatus"
+              },
+              "object": {
+                "enum": [
+                  "phy-dttSystem",
+                  "phy-dttFrequency",
+                  "phy-dttBandwidth",
+                  "phy-dttPol1Power",
+                  "phy-dttPol2Power",
+                  "phy-dttPol1CNR",
+                  "phy-dttPol2CNR",
+                  "phy-dttPLPs",
+                  "phy-dttPol1TxID",
+                  "phy-dttPol2TxID"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "category": {
+                "const": "device"
+              },
+              "object": {
+                "enum": [
+                  "device-manufacturer",
+                  "device-model",
+                  "device-operatingSystem",
+                  "device-operatingSystemVersion",
+                  "device-versionPRP",
+                  "device-versionTV30AoP",
+                  "device-receiverUUID",
+                  "device-receiverProfile"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "category": {
+                "const": "deviceStatus"
+              },
+              "object": {
+                "enum": [
+                  "device-availableNonVolatileMemory",
+                  "device-availableVolatileMemory",
+                  "device-hasNetworkConnectivity",
+                  "device-hasInternetConnectivity",
+                  "device-audioMixerVolume"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "category": {
+                "const": "TV30AoPConfig"
+              },
+              "object": {
+                "enum": [
+                  "TV30AoP-zipCode"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "category": {
+                "const": "TV30AoPStatus"
+              },
+              "object": {
+                "enum": [
+                  "TV30AoP-pmplayer",
+                  "TV30AoP-foregroundAppId",
+                  "TV30AoP-geolocation",
+                  "mpdEventStream",
+                  "inbandEventStream",
+                  "mpdRemoteContent"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "category": {
+                "const": "tvappStatus"
+              },
+              "object": {
+                "enum": [
+                  "tvapp-availableApps",
+                  "tvapp-preparationEvent",
+                  "tvapp-presentationEvent",
+                  "tvapp-attributionEvent",
+                  "tvapp-selectionEvent",
+                  "tvapp-multimodalRecognitionEvent"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "category": {
+                "const": "viewer"
+              },
+              "object": {
+                "enum": [
+                  "viewer-nickname",
+                  "viewer-parentalControl",
+                  "viewer-maxContentRating",
+                  "viewer-audioLanguage",
+                  "viewer-closedCaptioningLanguage",
+                  "viewer-userInterfaceLanguage",
+                  "viewer-closedCaptioning",
+                  "viewer-closedSigning",
+                  "viewer-closedSigningSide",
+                  "viewer-closedSigningWidth",
+                  "viewer-audioDescription",
+                  "viewer-dialogEnhancement",
+                  "viewer-voiceGuidance",
+                  "viewer-keyPressed",
+                  "viewer-multimodalRecognized"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "category": {
+                "const": "viewerBroadcasterAttr"
+              },
+              "object": {
+                "type": "string",
+                "pattern": "^viewer-.+"
+              }
+            }
+          }
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "service"
+                },
+                "object": {
+                  "const": "service-bsid"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 65535
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "service"
+                },
+                "object": {
+                  "const": "service-serviceId"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 65535
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "service"
+                },
+                "object": {
+                  "const": "service-appName"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9]{1,20}$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttSystem"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttFrequency"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttBandwidth"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttPol1Power"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttPol2Power"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttPol1CNR"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttPol2CNR"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttPLPs"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 65535
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttPol1TxID"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "integer",
+                  "minimum": -32768,
+                  "maximum": 32767
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "phyStatus"
+                },
+                "object": {
+                  "const": "phy-dttPol2TxID"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "integer",
+                  "minimum": -32768,
+                  "maximum": 32767
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "device"
+                },
+                "object": {
+                  "const": "device-manufacturer"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "device"
+                },
+                "object": {
+                  "const": "device-model"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "device"
+                },
+                "object": {
+                  "const": "device-operatingSystem"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "device"
+                },
+                "object": {
+                  "const": "device-operatingSystemVersion"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "device"
+                },
+                "object": {
+                  "const": "device-versionPRP"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "device"
+                },
+                "object": {
+                  "const": "device-versionTV30AoP"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "device"
+                },
+                "object": {
+                  "const": "device-receiverUUID"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "device"
+                },
+                "object": {
+                  "const": "device-receiverProfile"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "deviceStatus"
+                },
+                "object": {
+                  "const": "device-availableNonVolatileMemory"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "deviceStatus"
+                },
+                "object": {
+                  "const": "device-availableVolatileMemory"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "deviceStatus"
+                },
+                "object": {
+                  "const": "device-hasNetworkConnectivity"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "deviceStatus"
+                },
+                "object": {
+                  "const": "device-hasInternetConnectivity"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "deviceStatus"
+                },
+                "object": {
+                  "const": "device-audioMixerVolume"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "TV30AoPConfig"
+                },
+                "object": {
+                  "const": "TV30AoP-zipCode"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "TV30AoPStatus"
+                },
+                "object": {
+                  "const": "TV30AoP-pmplayer"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "preparing",
+                        "prepared",
+                        "playing",
+                        "paused",
+                        "stopped",
+                        "idle"
+                      ]
+                    },
+                    "currentMedia": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "contentID": {
+                      "type": "string"
+                    },
+                    "pos": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 5,
+                      "maxItems": 5
+                    },
+                    "vol": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "videoResolution": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "videoAvgBitrate": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "audioPreset": {
+                      "type": "object"
+                    },
+                    "audioAvgBitRate": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "TV30AoPStatus"
+                },
+                "object": {
+                  "const": "TV30AoP-foregroundAppId"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "TV30AoPStatus"
+                },
+                "object": {
+                  "const": "TV30AoP-geolocation"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "TV30AoPStatus"
+                },
+                "object": {
+                  "const": "mpdEventStream"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "schemeIdURI": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "timescale": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "presentationTimeOffset": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "event-presentationTime": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "event-duration": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "event-id": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "event-xml": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "schemeIdURI",
+                    "timescale",
+                    "event-presentationTime",
+                    "event-id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "TV30AoPStatus"
+                },
+                "object": {
+                  "const": "inbandEventStream"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "schemeIdURI": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "timescale": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "event-emsg": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "schemeIdURI",
+                    "timescale",
+                    "event-emsg"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "TV30AoPStatus"
+                },
+                "object": {
+                  "const": "mpdRemoteContent"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "periodId": {
+                      "type": "string"
+                    },
+                    "alternativeMpdUri": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "periodId",
+                    "alternativeMpdUri"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "tvappStatus"
+                },
+                "object": {
+                  "const": "tvapp-availableApps"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "appId": {
+                        "type": "string"
+                      },
+                      "appName": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9]{1,20}$"
+                      },
+                      "appType": {
+                        "type": "string"
+                      },
+                      "controlCode": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "entryPoint": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "appId",
+                      "appName",
+                      "appType",
+                      "controlCode",
+                      "state",
+                      "entryPoint"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "tvappStatus"
+                },
+                "object": {
+                  "const": "tvapp-preparationEvent"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "transition": {
+                      "type": "string"
+                    },
+                    "occurrences": {
+                      "type": "integer"
+                    },
+                    "component": {
+                      "type": "string"
+                    },
+                    "interface": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "transition",
+                    "occurrences",
+                    "component",
+                    "interface"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "tvappStatus"
+                },
+                "object": {
+                  "const": "tvapp-presentationEvent"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "transition": {
+                      "type": "string"
+                    },
+                    "occurrences": {
+                      "type": "integer"
+                    },
+                    "component": {
+                      "type": "string"
+                    },
+                    "interface": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "transition",
+                    "occurrences",
+                    "component",
+                    "interface"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "tvappStatus"
+                },
+                "object": {
+                  "const": "tvapp-attributionEvent"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "transition": {
+                      "type": "string"
+                    },
+                    "occurrences": {
+                      "type": "integer"
+                    },
+                    "component": {
+                      "type": "string"
+                    },
+                    "interface": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "transition",
+                    "occurrences",
+                    "component",
+                    "interface"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "tvappStatus"
+                },
+                "object": {
+                  "const": "tvapp-selectionEvent"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "transition": {
+                      "type": "string"
+                    },
+                    "occurrences": {
+                      "type": "integer"
+                    },
+                    "component": {
+                      "type": "string"
+                    },
+                    "interface": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "transition",
+                    "occurrences",
+                    "component",
+                    "interface",
+                    "key"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "tvappStatus"
+                },
+                "object": {
+                  "const": "tvapp-multimodalRecognitionEvent"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "transition": {
+                      "type": "string"
+                    },
+                    "occurrences": {
+                      "type": "integer"
+                    },
+                    "key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "transition",
+                    "occurrences"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-nickname"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-parentalControl"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-maxContentRating"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-audioLanguage"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-closedCaptioningLanguage"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-userInterfaceLanguage"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-closedCaptioning"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-closedSigning"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-closedSigningSide"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-closedSigningWidth"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 65535
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-audioDescription"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-dialogEnhancement"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-voiceGuidance"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-keyPressed"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "viewer"
+                },
+                "object": {
+                  "const": "viewer-multimodalRecognized"
+                }
+              },
+              "required": [
+                "category",
+                "object"
+              ]
+            },
+            "then": {
+              "properties": {
+                "newvalue": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "voice",
+                        "faceExpression",
+                        "handPose",
+                        "eyeGaze",
+                        "touch"
+                      ]
+                    },
+                    "key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "am-session-header"
+  ],
+  "additionalProperties": false
+}
