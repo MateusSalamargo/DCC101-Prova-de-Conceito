@@ -9,8 +9,8 @@ só acessa os relatórios das próprias sessões.
 ```
 config/scenario.yaml    cenário simulado (serviços, telespectadores, período, anomalias)
 schema/                 JSON Schema do relatório, derivado da Tabela 4 (gerado)
-src/amm_poc/            catálogo da Tabela 4, schema, cenário, simulador e validador
-scripts/                schema, cenário, simulação e relatório de exemplo
+src/amm_poc/            catálogo da Tabela 4, schema, cenário, simulador, pipeline e validador
+scripts/                schema, cenário, simulação, pipeline e relatório de exemplo
 data/                   cenário resolvido, relatórios simulados, features e modelos
 examples/, tests/       relatório de exemplo e testes
 docs/notas.md           resumo do cenário, mapeamento da Tabela 4 e decisões
@@ -23,6 +23,7 @@ pip install -r requirements.txt
 python scripts/build_schema.py
 python scripts/build_scenario.py
 python scripts/run_simulation.py --validate   # gera data/raw/reports/rede-alfa/*.jsonl
+python scripts/run_pipeline.py                # audiência, previsão e anomalias em data/features/
 python scripts/validate_report.py examples/example_report.json
 pytest
 ```

@@ -253,11 +253,11 @@
       "origin": "audience",
       "type": "competitor_event",
       "date": "2026-11-29",
-      "from": "19:00",
-      "to": "21:00",
+      "from": "20:00",
+      "to": "22:00",
       "competitor": "rede-gama",
       "effect": {
-        "audience_factor": 0.5
+        "audience_factor": 0.08
       }
     },
     {

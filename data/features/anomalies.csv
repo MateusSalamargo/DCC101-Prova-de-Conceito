@@ -1,0 +1,24 @@
+hour,audience,pred_regression,z,origin,reasons
+2026-11-25 20:00:00,3.173,8.793,-2.594,technical,"audiencia_queda,sinal_fraco"
+2026-11-25 21:00:00,4.391,10.049,-2.452,audience,audiencia_queda
+2026-11-26 17:00:00,0.129,3.148,-2.214,audience,audiencia_queda
+2026-11-26 18:00:00,0.252,2.98,-2.047,audience,audiencia_queda
+2026-11-28 20:00:00,18.965,9.916,3.947,audience,audiencia_pico
+2026-11-28 21:00:00,20.471,10.861,4.014,audience,audiencia_pico
+2026-11-28 22:00:00,17.537,11.707,2.35,audience,audiencia_pico
+2026-11-29 20:00:00,5.131,10.018,-2.121,audience,audiencia_queda
+2026-11-29 21:00:00,3.58,11.454,-3.207,audience,audiencia_queda
+2026-11-30 06:00:00,3.61,0.608,3.922,audience,audiencia_pico
+2026-11-30 09:00:00,4.474,0.977,3.983,audience,audiencia_pico
+2026-12-02 20:00:00,15.146,7.2,4.027,audience,audiencia_pico
+2026-12-02 21:00:00,17.182,8.982,3.748,audience,audiencia_pico
+2026-12-07 09:00:00,5.656,1.21,4.72,audience,audiencia_pico
+2026-12-08 15:00:00,2.129,2.647,-0.408,technical,sem_internet
+2026-12-08 16:00:00,2.904,2.833,0.055,technical,entrega_atrasada
+2026-12-08 21:00:00,4.4,11.857,-2.988,audience,audiencia_queda
+2026-12-08 22:00:00,6.845,11.871,-2.012,audience,audiencia_queda
+2026-12-10 19:00:00,6.654,5.017,0.979,technical,bitrate_baixo
+2026-12-10 20:00:00,8.806,7.648,0.57,technical,bitrate_baixo
+2026-12-12 21:00:00,20.137,11.266,3.642,audience,audiencia_pico
+2026-12-12 22:00:00,21.684,12.494,3.591,audience,audiencia_pico
+2026-12-13 13:00:00,11.802,4.734,4.337,audience,audiencia_pico

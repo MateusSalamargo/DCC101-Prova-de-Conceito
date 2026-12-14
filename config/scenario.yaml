@@ -73,7 +73,7 @@ segments:   # arquétipos de comportamento (pesos de preferência por serviço)
 # e a emissora não vê para onde o telespectador foi (a sessão apenas entra em "paused").
 anomalies:
   - {id: A01, origin: technical, type: signal_loss,              date: "2026-11-25", from: "20:00", to: "21:30", service: rede-alfa, effect: {audience_factor: 0.05, cnr_drop_db: 18}}
-  - {id: A02, origin: audience,  type: competitor_event,         date: "2026-11-29", from: "19:00", to: "21:00", competitor: rede-gama, effect: {audience_factor: 0.5}}
+  - {id: A02, origin: audience,  type: competitor_event,         date: "2026-11-29", from: "20:00", to: "22:00", competitor: rede-gama, effect: {audience_factor: 0.08}}
   - {id: A03, origin: technical, type: regional_internet_outage, date: "2026-12-08", from: "14:00", to: "16:30", city: "Curitiba", effect: {hasInternetConnectivity: false, delivery_delayed: true}}
   - {id: A04, origin: technical, type: quality_degradation,      date: "2026-12-10", from: "19:30", to: "21:00", service: rede-alfa, effect: {videoAvgBitrate_factor: 0.4, videoResolution: [1280, 720]}}
   - {id: A05, origin: audience,  type: audience_spike,           date: "2026-12-12", from: "21:00", to: "22:30", service: rede-alfa, effect: {audience_factor: 1.6}}

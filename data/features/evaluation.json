@@ -1,0 +1,117 @@
+{
+  "erro_previsao": {
+    "treino (dentro da amostra)": {
+      "baseline_sazonal": {
+        "mae": 0.9804806055051333,
+        "rmse": 1.6808809157880638
+      },
+      "regressao": {
+        "mae": 1.2508051329086929,
+        "rmse": 1.897240151939528
+      },
+      "baseline_sazonal_horas_normais": {
+        "mae": 0.9330034274775234,
+        "rmse": 1.584425184504199
+      },
+      "regressao_horas_normais": {
+        "mae": 1.1934704833373493,
+        "rmse": 1.7868052394086502
+      }
+    },
+    "teste (fora da amostra)": {
+      "baseline_sazonal": {
+        "mae": 1.1247264681775437,
+        "rmse": 1.8400683489161949
+      },
+      "regressao": {
+        "mae": 1.062871649018452,
+        "rmse": 1.7877903572471963
+      },
+      "baseline_sazonal_horas_normais": {
+        "mae": 1.0384523925245115,
+        "rmse": 1.5425530698738916
+      },
+      "regressao_horas_normais": {
+        "mae": 0.9672585918690582,
+        "rmse": 1.511025122145201
+      }
+    }
+  },
+  "deteccao_por_hora": {
+    "treino (dentro da amostra)": {
+      "verdadeiros_positivos": 4,
+      "falsos_positivos": 9,
+      "falsos_negativos": 0,
+      "precisao": 0.3076923076923077,
+      "revocacao": 1.0
+    },
+    "teste (fora da amostra)": {
+      "verdadeiros_positivos": 6,
+      "falsos_positivos": 4,
+      "falsos_negativos": 1,
+      "precisao": 0.6,
+      "revocacao": 0.8571428571428571
+    }
+  },
+  "por_anomalia": [
+    {
+      "id": "A01",
+      "tipo": "signal_loss",
+      "origem_real": "technical",
+      "horas": 2,
+      "horas_detectadas": 2,
+      "detectada": true,
+      "origem_prevista": "technical",
+      "origem_correta": true,
+      "periodo": "treino"
+    },
+    {
+      "id": "A02",
+      "tipo": "competitor_event",
+      "origem_real": "audience",
+      "horas": 2,
+      "horas_detectadas": 2,
+      "detectada": true,
+      "origem_prevista": "audience",
+      "origem_correta": true,
+      "periodo": "treino"
+    },
+    {
+      "id": "A03",
+      "tipo": "regional_internet_outage",
+      "origem_real": "technical",
+      "horas": 3,
+      "horas_detectadas": 2,
+      "detectada": true,
+      "origem_prevista": "technical",
+      "origem_correta": true,
+      "periodo": "teste"
+    },
+    {
+      "id": "A04",
+      "tipo": "quality_degradation",
+      "origem_real": "technical",
+      "horas": 2,
+      "horas_detectadas": 2,
+      "detectada": true,
+      "origem_prevista": "technical",
+      "origem_correta": true,
+      "periodo": "teste"
+    },
+    {
+      "id": "A05",
+      "tipo": "audience_spike",
+      "origem_real": "audience",
+      "horas": 2,
+      "horas_detectadas": 2,
+      "detectada": true,
+      "origem_prevista": "audience",
+      "origem_correta": true,
+      "periodo": "teste"
+    }
+  ],
+  "ingestao": {
+    "relatorios_validos": 5204,
+    "relatorios_invalidos": 0
+  }
+}
