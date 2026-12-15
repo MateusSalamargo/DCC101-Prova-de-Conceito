@@ -57,3 +57,44 @@ def test_invalid_report_is_rejected(out, tmp_path):
     (tmp_path / "x.jsonl").write_text("\n".join([json.dumps(bad), lines[1], lines[2]]), encoding="utf-8")
     good, rejected = read_reports(tmp_path, validate=True)
     assert len(good) == 2 and len(rejected) == 1
+
+
+# ---------------------------------------------------------------- dashboard
+def test_dashboard_data_matches_pipeline_outputs(out):
+    root, _, _, res = out
+    dash = json.loads((root / "features" / "dashboard_data.json").read_text(encoding="utf-8"))
+    assert len(dash["history"]) == len(res["hourly"])
+    assert len(dash["future"]) == 24
+    assert dash["evaluation"] == json.loads((root / "features" / "evaluation.json").read_text(encoding="utf-8"))
+    det = res["detections"]
+    flagged_hours = sum(o["hours"] for o in dash["occurrences"])
+    assert flagged_hours == int(det["anomaly"].sum())
+    assert dash["meta"]["last_hour"] == res["hourly"].index[-1].strftime("%Y-%m-%d %H:%M")
+    # a previsão começa na hora seguinte à última observada
+    assert dash["future"][0]["hour"][:13] == (res["hourly"].index[-1] + pd.Timedelta(hours=1)).strftime("%Y-%m-%d %H")
+
+
+def test_new_reports_are_reflected(out, tmp_path):
+    """Um dia novo de relatórios entra no eixo, desloca a previsão e não altera as métricas de detecção (sem rótulos)."""
+    import copy
+    import datetime as dt
+    import shutil
+
+    root, raw, reports, res = out
+    cfg = load_scenario()
+    ext = copy.deepcopy(cfg)
+    ext["period"]["end"] = "2026-12-14"
+    reps = tmp_path / "raw" / "reports" / "rede-alfa"
+    shutil.copytree(reports, reps)
+    shutil.copy(raw / "anomaly_labels.csv", tmp_path / "raw" / "anomaly_labels.csv")
+    simulate(ext, tmp_path / "novo_dia", days=[dt.date(2026, 12, 14)])
+    for f in (tmp_path / "novo_dia").glob("*.jsonl"):
+        shutil.copy(f, reps / f.name)
+
+    new = run(cfg, reps, tmp_path / "raw", tmp_path / "features", tmp_path / "models", validate=False)
+    old_meta, new_meta = res["dashboard"]["meta"], new["dashboard"]["meta"]
+    assert new_meta["end"] == "2026-12-14" and new_meta["total_days"] == old_meta["total_days"] + 1
+    assert len(new["dashboard"]["history"]) == len(res["dashboard"]["history"]) + 24
+    assert new_meta["forecast_start"] > old_meta["forecast_start"]
+    key = "teste (fora da amostra)"
+    assert new["evaluation"]["deteccao_por_hora"][key] == res["evaluation"]["deteccao_por_hora"][key]

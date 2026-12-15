@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Executivo de Audiência | Rede Alfa</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Rede Alfa · Inteligência de audiência</div>
+      <h1 class="title">Painel Executivo de Audiência</h1>
+      <div class="subtitle">Monitoramento de audiência e previsão inteligente</div>
+    </div>
+    <div class="pill"><i class="dot"></i> Ambiente simulado — PoC</div>
+  </header>
+
+  <div class="controls" id="period-controls" aria-label="Período do dashboard"></div>
+
+  <div id="status" class="card status-msg">Carregando dados…</div>
+
+  <div id="content" hidden>
+    <div class="section-label">Visão geral <span id="period-label" style="font-weight:500;text-transform:none;letter-spacing:0;margin-left:6px"></span></div>
+    <section class="kpis">
+      <article class="card kpi"><div class="kpi-head"><span>Audiência média observada</span><span class="kpi-icon">◒</span></div><div class="kpi-value" id="kpi-audience">—</div><div class="kpi-foot">Espectadores simultâneos médios</div></article>
+      <article class="card kpi"><div class="kpi-head"><span>Previsão — próximas 24h</span><span class="kpi-icon">↗</span></div><div class="kpi-value" id="kpi-forecast">—</div><div class="kpi-foot" id="forecast-foot">Média prevista pelo modelo de regressão</div></article>
+      <article class="card kpi"><div class="kpi-head"><span>Anomalias identificadas</span><span class="kpi-icon">⚑</span></div><div class="kpi-value" id="kpi-anomalies">—</div><div class="kpi-foot">Ocorrências agrupadas no período</div></article>
+      <article class="card kpi"><div class="kpi-head"><span>Erro médio da previsão</span><span class="kpi-icon">◎</span></div><div class="kpi-value" id="kpi-mae">—</div><div class="kpi-foot" id="mae-foot">MAE no conjunto de teste · regressão</div></article>
+    </section>
+
+    <div class="main-grid">
+      <section class="card panel">
+        <div class="panel-head"><div><div class="panel-title">Audiência observada × prevista</div><div class="panel-sub">Histórico do período selecionado e projeção para as próximas 24 horas</div></div></div>
+        <canvas id="chart" aria-label="Gráfico de audiência"></canvas>
+        <div class="legend">
+          <span class="leg"><i class="swatch"></i> Observada</span>
+          <span class="leg"><i class="swatch pred"></i> Prevista (regressão, 24h antes)</span>
+          <span class="leg"><i class="swatch future"></i> Projeção futura</span>
+          <span class="leg"><i class="swatch flag"></i> Anomalia detectada</span>
+        </div>
+        <div class="chart-note">A primeira semana da série é exibida sem previsão porque foi reservada ao histórico inicial (warm-up do modelo).</div>
+      </section>
+      <aside class="side-stack">
+        <section class="card quality">
+          <div class="mini-title">Desempenho do modelo</div>
+          <div class="quality-number" id="mae-side">—</div>
+          <div class="quality-label">MAE da regressão no teste</div>
+          <div class="bar-wrap"><div class="bar" id="mae-bar" style="width:0%"></div></div>
+          <div class="quality-label">Menor erro indica melhor aderência entre previsão e audiência observada.</div>
+        </section>
+        <section class="card quality">
+          <div class="mini-title">Validação da PoC</div>
+          <div class="status-line"><span>Relatórios válidos</span><strong id="valid-reports">—</strong></div>
+          <div class="status-line"><span>Relatórios inválidos</span><strong id="invalid-reports">—</strong></div>
+          <div class="status-line"><span>Precisão da detecção (teste)</span><strong id="precision">—</strong></div>
+          <div class="status-line"><span>Revocação da detecção (teste)</span><strong id="recall">—</strong></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card occ-panel">
+      <div class="occ-top">
+        <div><div class="panel-title">Ocorrências e anomalias</div><div class="panel-sub">Selecione uma ocorrência para consultar o resumo e os sinais técnicos.</div></div>
+        <div class="filter" aria-label="Filtrar ocorrências">
+          <button data-filter="all" class="active">Todas</button>
+          <button data-filter="audience">Audiência</button>
+          <button data-filter="technical">Técnicas</button>
+        </div>
+      </div>
+      <div class="occ-list" id="occ-list"></div>
+    </section>
+
+    <footer class="footer">
+      <span id="footer-period"></span>
+      <span>Última hora observada: <b id="last-hour"></b> · Projeção calculada com o modelo Ridge treinado até <b id="train-until"></b> · Dados gerados em <b id="generated"></b></span>
+    </footer>
+  </div>
+</div>
+<div class="tooltip" id="tooltip"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

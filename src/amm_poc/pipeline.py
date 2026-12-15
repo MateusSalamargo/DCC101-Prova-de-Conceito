@@ -17,7 +17,8 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
 
-from .scenario import ROOT, load_scenario, period_days
+from .dashboard_data import build_dashboard_data
+from .scenario import ROOT, load_scenario
 from .validate import load_validator
 
 RAW, FEAT, MODELS = ROOT / "data" / "raw", ROOT / "data" / "features", ROOT / "data" / "models"
@@ -101,10 +102,15 @@ def _delivery_delay(envs) -> pd.Series:
     return delay.groupby(sched).mean()
 
 
-def hourly_table(envs, cfg) -> pd.DataFrame:
-    days = period_days(cfg)
-    index = pd.date_range(pd.Timestamp(days[0]), periods=24 * len(days), freq="h")
+def observed_index(ev: pd.DataFrame) -> pd.DatetimeIndex:
+    """Eixo horário coberto pelos relatórios: do início do 1º dia até a última hora com eventos.
+    Relatórios de dias novos ampliam o eixo sozinhos (o período do cenário só vale para a simulação)."""
+    return pd.date_range(ev["ts"].min().floor("D"), ev["ts"].max().floor("h"), freq="h")
+
+
+def hourly_table(envs, cfg=None) -> pd.DataFrame:
     ev, finish = _events_frame(envs)
+    index = observed_index(ev)
     hour = ev["ts"].dt.floor("h")
     is_pm = ev["object"] == "TV30AoP-pmplayer"
     pm_play = ev[is_pm & ev["newvalue"].map(lambda v: isinstance(v, dict) and v.get("state") == "playing")]
@@ -170,12 +176,15 @@ def baseline_table(clean: pd.Series, train_end) -> pd.Series:
     return tr.groupby([tr.index.dayofweek, tr.index.hour]).mean()
 
 
-def walk_forward(aud, model, cols, noise, k, first_day, last_day, baseline):
+def walk_forward(aud, model, cols, noise, k, first_day, last_day, baseline, return_clean=False):
     """Prevê cada dia com 24 h de antecedência usando só o que já foi observado (horas anômalas entram como previstas)."""
     clean = aud.copy()
     out = pd.DataFrame(index=aud.index, columns=["pred_regression", "pred_baseline", "z"], dtype=float)
     for day in pd.date_range(first_day, last_day, freq="D"):
         idx = pd.date_range(day, periods=24, freq="h")
+        idx = idx[idx.isin(aud.index)]                      # o último dia pode estar incompleto
+        if not len(idx):
+            continue
         p = np.maximum(model.predict(make_X(idx, clean)[cols]), 0)
         z = _z(aud[idx].to_numpy(), p, noise)
         out.loc[idx, "pred_regression"] = p
@@ -183,7 +192,16 @@ def walk_forward(aud, model, cols, noise, k, first_day, last_day, baseline):
         out.loc[idx, "pred_baseline"] = [baseline.get((i.dayofweek, i.hour), np.nan) for i in idx]
         mask = np.abs(z) > k
         clean.loc[idx[mask]] = p[mask]
-    return out
+    return (out, clean) if return_clean else out
+
+
+def forecast_next(clean: pd.Series, model, cols, baseline, hours: int = 24) -> pd.DataFrame:
+    """Previsão das `hours` horas seguintes à última hora observada (lags vêm da série já observada)."""
+    idx = pd.date_range(clean.index[-1] + pd.Timedelta(hours=1), periods=hours, freq="h")
+    ext = pd.concat([clean, pd.Series(np.nan, index=idx)])
+    p = np.maximum(model.predict(make_X(idx, ext)[cols]), 0)
+    return pd.DataFrame({"pred_regression": p,
+                         "pred_baseline": [baseline.get((i.dayofweek, i.hour), np.nan) for i in idx]}, index=idx)
 
 
 def tech_thresholds(hourly: pd.DataFrame, train_idx) -> dict:
@@ -224,7 +242,9 @@ def _err(y, p):
     return {"mae": float(np.mean(np.abs(d))), "rmse": float(np.sqrt(np.mean(d ** 2)))}
 
 
-def evaluate(det: pd.DataFrame, labels: pd.DataFrame, train_until) -> dict:
+def evaluate(det: pd.DataFrame, labels: pd.DataFrame, train_until, labels_until=None) -> dict:
+    """labels_until: última data com rótulos (anomaly_labels.csv). Precisão/revocação só contam horas até ela;
+    o erro de previsão usa todo o período de teste, inclusive dias novos sem rótulo."""
     lab = labels.assign(hour=pd.to_datetime(labels["hour"])).groupby("hour").agg(
         ids=("anomaly_id", list), origin=("origin", "first"))
     det = det.copy()
@@ -240,6 +260,8 @@ def evaluate(det: pd.DataFrame, labels: pd.DataFrame, train_until) -> dict:
             "baseline_sazonal_horas_normais": _err(normal["audience"], normal["pred_baseline"]),
             "regressao_horas_normais": _err(normal["audience"], normal["pred_regression"]),
         }
+        if labels_until is not None:
+            d = d[d.index <= pd.Timestamp(labels_until) + pd.Timedelta(hours=23)]
         tp, fp, fn = int((d.anomaly & d.labeled).sum()), int((d.anomaly & ~d.labeled).sum()), int((~d.anomaly & d.labeled).sum())
         res["deteccao_por_hora"][name] = {"verdadeiros_positivos": tp, "falsos_positivos": fp, "falsos_negativos": fn,
                                           "precisao": tp / (tp + fp) if tp + fp else None,
@@ -282,19 +304,20 @@ def run(cfg=None, reports_dir=None, raw_dir=RAW, feat_dir=FEAT, models_dir=MODEL
     cfg = cfg or load_scenario()
     reports_dir = Path(reports_dir or Path(raw_dir) / "reports" / "rede-alfa")
     envs, bad = read_reports(reports_dir, validate)
-    hourly = hourly_table(envs, cfg)
-    start, train_until = pd.Timestamp(period_days(cfg)[0]), pd.Timestamp(str(cfg["period"]["train_until"]))
-    last_day = pd.Timestamp(period_days(cfg)[-1])
+    hourly = hourly_table(envs)
+    start, train_until = hourly.index[0].floor("D"), pd.Timestamp(str(cfg["period"]["train_until"]))
+    last_day = hourly.index[-1].floor("D")
     first_eval = start + pd.Timedelta(days=7)          # a 1ª semana só serve de histórico (lag de 168 h)
     train_idx = pd.date_range(first_eval, train_until + pd.Timedelta(hours=23), freq="h")
 
     model, cols, noise, clean = fit_regression(hourly["audience"], train_idx, k)
     baseline = baseline_table(clean, train_until + pd.Timedelta(hours=23))
-    wf = walk_forward(hourly["audience"], model, cols, noise, k, first_eval, last_day, baseline)
+    wf, clean_obs = walk_forward(hourly["audience"], model, cols, noise, k, first_eval, last_day, baseline, return_clean=True)
+    future = forecast_next(clean_obs, model, cols, baseline)
     th = tech_thresholds(hourly, train_idx)
     det = detect(wf, hourly, th, k)
     labels = pd.read_csv(Path(raw_dir) / "anomaly_labels.csv")
-    ev = evaluate(det, labels, train_until)
+    ev = evaluate(det, labels, train_until, labels_until=cfg["period"]["end"])
     ev["ingestao"] = {"relatorios_validos": len(envs), "relatorios_invalidos": len(bad)}
 
     feat_dir, models_dir = Path(feat_dir), Path(models_dir)
@@ -307,4 +330,6 @@ def run(cfg=None, reports_dir=None, raw_dir=RAW, feat_dir=FEAT, models_dir=MODEL
     joblib.dump({"regression": model, "columns": cols, "noise": noise, "baseline": baseline, "tech_thresholds": th,
                  "k_audience": k, "k_tech": K_TECH}, models_dir / "audience_model.joblib")
     _plot(det, labels, feat_dir / "audiencia_prevista.png", train_until)
-    return {"hourly": hourly, "detections": det, "evaluation": ev, "invalid": bad}
+    dash = build_dashboard_data(hourly, det, ev, future, labels, cfg, train_until)
+    (feat_dir / "dashboard_data.json").write_text(json.dumps(dash, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    return {"hourly": hourly, "detections": det, "evaluation": ev, "invalid": bad, "future": future, "dashboard": dash}
